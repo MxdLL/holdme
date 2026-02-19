@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ง้ออออออ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-hearts"></div>
+
+    <div class="card">
+        <!-- Slide 1 -->
+        <div class="slide active" id="slide-1">
+            <div class="image-container">
+                <img src="assets/monchhichi_pleading.png" alt="Monchhichi Pleading"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Pleading+Monchhichi'">
+            </div>
+            <h1>ที่รัก...ยกโทษให้เค้าได้ไหม ?</h1>
+            <p>เค้ารู้ว่าครั้งนี้เค้าผิดแต่อยากขอโอกาสอีกครั้งจริง ๆ</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="forgive()">💖 ยกโทษ</button>
+                <button class="btn-no" onclick="nextSlide(2)">❌ ไม่ยกโทษ</button>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" id="slide-2">
+            <div class="image-container">
+                <img src="assets/monchhichi_crying.png" alt="Monchhichi Crying"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Crying+Monchhichi'">
+            </div>
+            <h1>แน่ใจเหรอ...ไม่ใจอ่อนจริง ๆ เหรอ</h1>
+            <p>เค้าสัญญาว่าจะตั้งใจฟัง และไม่ทำให้ที่รักเสียใจแบบนี้อีก</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="forgive()">💖 เริ่มใจอ่อนแล้วนะ</button>
+                <button class="btn-no" onclick="nextSlide(3)">❌ ยังไม่ยกโทษ</button>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" id="slide-3">
+            <div class="image-container">
+                <img src="assets/monchhichi_sad_pillow.png" alt="Monchhichi Sad Pillow"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Sad+Monchhichi'">
+            </div>
+            <h1>เค้าง้อจริงจังนะ</h1>
+            <p>ไม่มีข้อแก้ตัวเลยมีแต่ความรู้สึกผิดกับความรักที่ให้ไปเต็มหัวใจ</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="forgive()">💖 ยกโทษให้ก็ได้...</button>
+                <button class="btn-no" onclick="nextSlide(4)">❌ ใจแข็งอยู่</button>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide" id="slide-4">
+            <div class="image-container">
+                <img src="assets/monchhichi_determined.png" alt="Monchhichi Determined"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Determined+Monchhichi'">
+            </div>
+            <h1>ถ้ายังไม่ยกโทษ เค้าจะง้อต่อ</h1>
+            <p>เพราะเค้าไม่อยากเสียที่รักไป และไม่อยากเริ่มต้นวันไหนโดยไม่มีรอยยิ้มของที่รัก</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="forgive()">💖 โอเค...ยกโทษก็ได้</button>
+                <button class="btn-no" onclick="nextSlide(5)">❌ ยังไม่!!!</button>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide" id="slide-5">
+            <div class="image-container">
+                <img src="assets/monchhichi_cheerleader.png" alt="Monchhichi Cheerleader"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Cheer+Monchhichi'">
+            </div>
+            <h1>งั้นเค้ายอมแล้วก็ได้...แต่รักจริงนะ</h1>
+            <p>ต่อให้โดนกดไม่ยกโทษกี่รอบ เค้าก็ยังอยากง้อคนเดิมอยู่ดี</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="forgive()">💖 ยกโทษให้แล้วจริง ๆ</button>
+                <button class="btn-no" id="runaway-btn" onmouseover="moveButton(this)" onclick="moveButton(this)">❌
+                    ยังไม่ยกโทษ</button>
+            </div>
+        </div>
+
+        <!-- Success Slide -->
+        <div class="slide" id="slide-success">
+            <div class="image-container">
+                <img src="assets/monchhichi_celebration.png" alt="Monchhichi Celebration"
+                    onerror="this.src='https://placehold.co/200x200/ffe6ea/ff99ac?text=Happy+Monchhichi'">
+            </div>
+            <h1>เย้! ขอบคุณนะค้าบบบ ❤️</h1>
+            <p>รักที่สุดในโลกเลยยยย!</p>
+            <div class="buttons">
+                <button class="btn-yes" onclick="location.reload()">เล่นอีกรอบ 🥰</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
